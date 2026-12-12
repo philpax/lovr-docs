@@ -16,12 +16,16 @@ return {
         Whether dynamic foveation is active, allowing the system to reduce foveation based on GPU
         load.
       ]]
+    },
+    mode = {
+      type = 'FoveationMode',
+      description = 'What the full-resolution region follows.'
     }
   },
   variants = {
     {
       arguments = {},
-      returns = { 'level', 'dynamic' }
+      returns = { 'level', 'dynamic', 'mode' }
     }
   },
   notes = 'Foveation is disabled by default.'

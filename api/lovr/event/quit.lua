@@ -10,17 +10,22 @@ return {
       type = 'number?',
       default = '0',
       description = 'The exit code of the program.'
+    },
+    display = {
+      type = 'DisplayType?',
+      default = "'window'",
+      description = 'Whether the headset or the desktop window is the one to report as quitting.'
     }
   },
   returns = {},
   variants = {
     {
-      arguments = { 'code' },
+      arguments = { 'code', 'display' },
       returns = {}
     }
   },
   notes = [[
-    This function is equivalent to calling `lovr.event.push('quit', code)`.
+    This function is equivalent to calling `lovr.event.push('quit', code, display)`.
 
     The event won't be processed until the next time `lovr.event.poll` is called.
 

@@ -1,10 +1,11 @@
 return {
   tag = 'playArea',
+  deprecated = true,
   summary = 'Check if the coordinate space is standing or seated.',
   description = [[
     Returns whether the headset coordinate space is in seated mode.
 
-    Seated mode is enabled by setting `t.headset.seated` to true in `lovr.conf`.  In seated mode,
+    Seated mode is the `local` origin, set with `t.headset.origin` in `lovr.conf`.  In seated mode,
     `y=0` will be at eye level, instead of on the floor like in standing-scale experiences.
 
     The seated coordinate space can be more convenient for applications that are rendering a simple
@@ -26,6 +27,7 @@ return {
   },
   related = {
     'lovr.conf',
+    'lovr.headset.getOrigin',
     'lovr.recenter'
   }
 }

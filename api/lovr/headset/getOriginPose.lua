@@ -1,10 +1,15 @@
 return {
-  tag = 'input',
-  summary = 'Get the position and orientation of a hand pose.',
-  description = 'Returns the position and angle-axis orientation of a hand pose, or zeroes if the pose is not tracked.',
+  tag = 'playArea',
+  summary = 'Get the pose of a headset origin.',
+  description = [[
+    Returns the position and angle-axis orientation of an origin, relative to the current origin.
+    The result is zeroes when the headset does not support the origin or cannot locate it.
+  ]],
   arguments = {
-    hand = { type = 'string', values = { 'left', 'right' }, description = 'The hand to query.' },
-    pose = { type = 'HandPose', default = "'grip'", description = 'The hand pose to query.' }
+    origin = {
+      type = 'HeadsetOrigin',
+      description = 'The origin to locate.'
+    }
   },
   returns = {
     x = { type = 'number', description = 'The x position, in meters.' },
@@ -16,7 +21,13 @@ return {
     az = { type = 'number', description = 'The z component of the rotation axis.' }
   },
   variants = {
-    { arguments = { 'hand', 'pose' }, returns = { 'x', 'y', 'z', 'angle', 'ax', 'ay', 'az' } }
+    {
+      arguments = { 'origin' },
+      returns = { 'x', 'y', 'z', 'angle', 'ax', 'ay', 'az' }
+    }
   },
-  related = { 'lovr.headset.getHandPosition', 'lovr.headset.getHandOrientation', 'HandPose' }
+  related = {
+    'lovr.headset.getOrigin',
+    'lovr.headset.getBoundsDimensions'
+  }
 }

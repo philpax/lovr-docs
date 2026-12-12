@@ -30,6 +30,10 @@ return {
     {
       name = 'fill',
       description = 'Renders a fullscreen triangle.'
+    },
+    {
+      name = 'mask',
+      description = 'Renders the mesh from `lovr.headset.getMask` at the near plane.'
     }
   }
 }

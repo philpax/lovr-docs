@@ -15,6 +15,7 @@ return {
   },
   related = {
     'lovr.focus',
+    'lovr.quit',
     'lovr.visible'
   }
 }

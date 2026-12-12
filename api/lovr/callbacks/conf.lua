@@ -270,22 +270,20 @@ return {
               ]]
             },
             {
-              name = 'seated',
-              type = 'boolean',
+              name = 'origin',
+              type = 'HeadsetOrigin',
+              writeType = 'HeadsetOrigin?',
               description = [[
-                Whether <a data-key="lovr.headset.isSeated">seated mode</a> should be used instead
-                of standing, changing the headset coordinate space to place y=0 at eye level.
+                The <a data-key="HeadsetOrigin">origin</a> of the headset coordinate space.  `local`
+                places y=0 at eye level.
               ]]
             },
             {
-              name = 'mask',
+              name = 'compressedfoveation',
               type = 'boolean',
-              writeType = 'boolean?',
               description = [[
-                Enable or disable the headset mask.  This is an optimization that skips rendering
-                pixels on the edges of the headset texture that can't be seen while in the headset
-                due to lens distortion.  When enabled, at the beginning of the frame, the edges of
-                the headset texture will be filled in with black (and depth = 1).
+                Whether the headset texture is stored at the resolution that foveation renders.  It
+                saves memory bandwidth, but the texture cannot be sampled like an ordinary one.
               ]]
             },
             {
@@ -489,9 +487,9 @@ return {
           t.headset.hdr = false
           t.headset.debug = false
           t.headset.supersample = false
-          t.headset.dynamicresolution = true
-          t.headset.seated = false
-          t.headset.mask = true
+          t.headset.dynamicresolution = false
+          t.headset.compressedfoveation = false
+          t.headset.origin = 'floor'
           t.headset.antialias = true
           t.headset.stencil = false
           t.headset.submitdepth = true

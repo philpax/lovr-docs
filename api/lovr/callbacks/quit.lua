@@ -9,6 +9,10 @@ return {
     code = {
       type = 'number',
       description = 'The exit code for the program (zero for success, non-zero for error).'
+    },
+    display = {
+      type = 'DisplayType',
+      description = 'Whether the headset or the desktop window asked to quit.'
     }
   },
   returns = {
@@ -19,7 +23,7 @@ return {
   },
   variants = {
     {
-      arguments = {},
+      arguments = { 'code', 'display' },
       returns = { 'abort' }
     }
   },
